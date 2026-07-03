@@ -4,6 +4,8 @@ const image = document.getElementById("pokemonImg") as HTMLImageElement | null
 const abilities = document.getElementById("pokemonAbilities") as HTMLParagraphElement | null
 const stats = document.getElementById("statsList") as HTMLUListElement | null
 const cries = document.getElementById("cries") as HTMLSpanElement | null
+const search = document.getElementById("searchBarInput") as HTMLInputElement | null
+const searchIcon = document.getElementById("searchIcon") as HTMLSpanElement | null
 
 interface Pokemon {
     name: string
@@ -12,7 +14,7 @@ interface Pokemon {
          versions: {
             "generation-i"?:{
                 "red-blue"?: {
-                     front_transparent: string 
+                    front_transparent: string 
                     }
             }
          }}
@@ -21,9 +23,12 @@ interface Pokemon {
     cries: { latest: string }
 }
 
-async function getPokemon() {
+async function getPokemon(query: String) {
     try{
-        const pokeDataFetch = await fetch("https://pokeapi.co/api/v2/pokemon/9", 
+        const formattedQuery = query.trim().toLowerCase()
+        if(!formattedQuery) return
+
+        const pokeDataFetch = await fetch(`https://pokeapi.co/api/v2/pokemon/${formattedQuery}`, 
         {headers: {
             Accept: "application/json"
         }})
@@ -68,11 +73,21 @@ async function getPokemon() {
                 })
             }
         } else {
-            console.warn("One or more HTML elements not found", { name, type, image, abilities, status })
+            console.warn("One or more HTML elements not found", { name, type, image, abilities, stats })
         }
     } catch (error) {
         console.error("Error fetching Pokémon data: ", error)
     }
 }
+if (search && searchIcon){
+    searchIcon.style.cursor = "pointer"
+    searchIcon.addEventListener("click", () => {
+        getPokemon(search.value)
+    })
 
-getPokemon()
+    search.addEventListener("keydown", (e: KeyboardEvent) => {
+        if(e.key === "Enter"){
+            getPokemon(search.value)
+        }
+    })
+}
