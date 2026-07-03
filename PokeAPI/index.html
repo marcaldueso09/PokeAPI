@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="stylesheet" href="style.css">
+    <title>PokeAPI</title>
+</head>
+<body>
+    <div id="app" class="hexagon-border">
+        <div id="searchBar">
+            <input type="text" id="searchBarInput" placeholder="Search Pokemon">
+            <span id="searchIcon" class="material-symbols-outlined">search</span>
+        </div>
+        <div id="pokemonInfo">
+            <h3 id="pokemonName"></h3>
+            <p id="pokemonType"></p>
+            <img id="pokemonImg" alt="Pokemon Image">
+            <p id="pokemonAbilities"></p>
+        </div>
+        <div id="pokemonStats">
+            <div>
+                <h4>Stats</h4>
+                <ul id="statsList"></ul>
+            </div>
+            <div>
+                <h4>Sound</h4>
+                <span id="cries" class="material-symbols-outlined">volume_up</span>
+            </div>
+        </div>
+    </div>
+</body>
+<script type="module" src="async.js"></script>
+</html>
