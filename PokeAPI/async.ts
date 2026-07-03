@@ -25,10 +25,14 @@ interface Pokemon {
 
 async function getPokemon(query: String) {
     try{
+<<<<<<< Updated upstream
         const formattedQuery = query.trim().toLowerCase()
         if(!formattedQuery) return
 
         const pokeDataFetch = await fetch(`https://pokeapi.co/api/v2/pokemon/${formattedQuery}`, 
+=======
+        const pokeDataFetch = await fetch("https://pokeapi.co/api/v2/pokemon/", 
+>>>>>>> Stashed changes
         {headers: {
             Accept: "application/json"
         }})
