@@ -11,7 +11,8 @@
 
 body {
     display: flex;
-    justify-content: center;
+    flex-flow: column;
+    align-items: center;
     background-color: rgb(31, 36, 63);
 }
 
@@ -77,4 +78,11 @@ body {
 
 h4 {
     font-size: 1.4rem;
+}
+
+#homeBtns {
+    width: 27rem;
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 1rem;
 }
